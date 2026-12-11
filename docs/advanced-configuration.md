@@ -607,6 +607,7 @@ MAIL_MCP_TRANSPORT=http        # default: stdio
 MAIL_MCP_HTTP_HOST=0.0.0.0     # default: 127.0.0.1
 MAIL_MCP_HTTP_PORT=8000        # default: 8000
 MAIL_MCP_HTTP_PATH=/mcp        # default: /mcp
+MAIL_MCP_HTTP_ALLOWED_HOSTS=mail-mcp,mail-mcp:8000  # extra allowed Host headers besides localhost
 ```
 
 These are environment variables only, not TOML fields.

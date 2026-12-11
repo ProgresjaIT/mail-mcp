@@ -124,6 +124,17 @@ pub async fn serve(server: MailImapServer, settings: HttpSettings) -> Result<(),
             let mut config = StreamableHttpServerConfig::default();
             config.legacy_session_mode = false;
             config.cancellation_token = shutdown.clone();
+            // Extra Host header values allowed besides localhost (e.g. the
+            // Docker service name). Comma-separated, e.g. "mail-mcp,mail-mcp:8000".
+            if let Ok(extra) = std::env::var("MAIL_MCP_HTTP_ALLOWED_HOSTS") {
+                config.allowed_hosts.extend(
+                    extra
+                        .split(',')
+                        .map(str::trim)
+                        .filter(|h| !h.is_empty())
+                        .map(str::to_owned),
+                );
+            }
             config
         },
     );

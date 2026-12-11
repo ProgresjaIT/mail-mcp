@@ -304,6 +304,10 @@ The repository publishes GitHub Release archives/installers via cargo-dist.
   walks its share of the mailboxes with EXAMINE + UID SEARCH; providers cap
   concurrent connections per account, so stay well below their limit.
 
+- `MAIL_MCP_HTTP_ALLOWED_HOSTS`: comma-separated Host header values accepted by
+  the HTTP transport besides localhost (e.g. the Docker service name
+  `mail-mcp,mail-mcp:8000`). Environment only; read in `src/http.rs`.
+
 ## Quick Pre-Commit Checklist
 
 - Code formatted
