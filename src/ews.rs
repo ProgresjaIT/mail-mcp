@@ -17,7 +17,6 @@ use std::time::Duration;
 
 use crate::errors::{AppError, AppResult};
 use crate::oauth2::TokenManager;
-
 /// EWS endpoint
 const EWS_URL: &str = "https://outlook.office365.com/EWS/Exchange.asmx";
 
